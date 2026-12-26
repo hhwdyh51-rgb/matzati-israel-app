@@ -1,0 +1,6 @@
+{
+  "appId": "il.matzati.app",
+  "appName": "מצאתי",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
