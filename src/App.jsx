@@ -74,7 +74,7 @@ export default function App() {
     if(!session){setAuthOpen(true);say('צריך להתחבר כדי לדווח.');return;}
     const reason=window.prompt('מה לא תקין במקום הזה?','המקום כבר לא קיים');
     if(!reason?.trim())return;
-    const {error}=await supabase.from('place_reports').insert({place_id:p.id,reporter_id:session.user.id,reason:reason.trim()});
+    const {error}=await supabase.from('place_reports').insert({place_id:p.id,user_id:session.user.id,reason:reason.trim()});
     if(error){say(error.code==='23505'?'כבר דיווחת על המקום הזה.':'לא הצלחנו לשלוח דיווח: '+error.message);return;}
     say('תודה! הדיווח נשלח לבדיקה.');
   }
