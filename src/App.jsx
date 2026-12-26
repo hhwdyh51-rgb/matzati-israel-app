@@ -54,9 +54,9 @@ export default function App() {
     const {data,error}=await supabase.from('places').insert({user_id:session.user.id,name:name.trim(),address:address.trim(),description:desc.trim(),category:newCat,latitude:point.lat,longitude:point.lng,status:'pending'}).select().single();
     setSaving(false);
     if(error){say('לא הצלחנו לשמור את המקום: '+error.message);return;}
-    setPlaces(old=>[{...data,lat:data.latitude,lng:data.longitude,addedBy:'את/ה',verified:false},...old]);
-    setSelected({...data,lat:data.latitude,lng:data.longitude,addedBy:'את/ה',verified:false});
-    setModal(false);say('המקום נשמר ונשלח לאימות. 3 נקודות יתווספו לאחר אישור 🎉');
+    setPlaces(old=>[{...data,lat:data.latitude,lng:data.longitude,addedBy:'את/ה',verified:data.status==='approved'},...old]);
+    setSelected({...data,lat:data.latitude,lng:data.longitude,addedBy:'את/ה',verified:data.status==='approved'});
+    setModal(false);say('המקום פורסם אוטומטית! קיבלת 3 נקודות 🎉');
   }
   async function authenticate(e){
     e.preventDefault();if(!supabase)return;setSaving(true);
